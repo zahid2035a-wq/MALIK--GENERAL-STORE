@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malik General Store | Rajouri</title>
+
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#222}
+header{background:linear-gradient(135deg,#118844,#126bb5);color:white;text-align:center;padding:50px 18px}
+.logo{font-size:60px}
+header h1{font-size:38px;margin:10px 0}
+header h2{font-size:19px;font-weight:normal}
+.hero-button,.maps-button{display:inline-block;margin-top:18px;padding:13px 24px;background:#ff9800;color:white;text-decoration:none;border-radius:30px;font-weight:bold}
+nav{background:white;padding:14px;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #ddd}
+nav a{color:#126bb5;text-decoration:none;font-weight:bold;margin:0 10px}
+section{max-width:1100px;margin:auto;padding:40px 15px}
+.title{text-align:center;color:#118844;font-size:30px}
+.subtitle{text-align:center;color:#666}
+.search{max-width:650px;margin:25px auto}
+.search input{width:100%;padding:16px 20px;border:2px solid #118844;border-radius:30px;font-size:16px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{background:white;border-radius:18px;padding:23px 10px;text-align:center;box-shadow:0 4px 15px #ddd;cursor:pointer;transition:.2s}
+.category:hover{transform:translateY(-4px)}
+.category-icon{font-size:48px}
+.category h3{margin:10px 0 5px}
+.category p{color:#666;margin:0;font-size:14px}
+#productSection{display:none}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #ddd;text-align:center}
+.product-image{width:100%;height:170px;object-fit:cover}
+.product-info{padding:14px}
+.product h3{font-size:17px;margin:5px}
+.brand{color:#666;font-size:14px}
+.available{color:#118844;font-weight:bold;font-size:14px}
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.highlight{background:#fff3df;padding:20px 10px;border-radius:15px;text-align:center;font-weight:bold}
+.about,.location{background:white;padding:30px;border-radius:18px;box-shadow:0 4px 14px #ddd;text-align:center}
+.about p{line-height:1.7}
+.location{background:linear-gradient(135deg,#e8f7ef,white)}
+.maps-button{background:#168a45}
+footer{background:#173f35;color:white;text-align:center;padding:25px;margin-top:30px}
+
+@media(max-width:800px){
+.category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+.highlights{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+header h1{font-size:29px}
+nav a{display:inline-block;margin:5px;font-size:14px}
+.product-image{height:135px}
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+<div class="logo">🛒</div>
+<h1>Malik General Store</h1>
+<h2>Everything You Need, All in One Place</h2>
+<p>📍 Darali Bridge, Rajouri</p>
+<a href="#categories" class="hero-button">Explore Our Store</a>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#visit">Location</a>
+</nav>
+
+<section id="categories">
+<h2 class="title">Our Categories</h2>
+<p class="subtitle">Explore the products available at Malik General Store.</p>
+
+<div class="search">
+<input id="searchInput" type="text" placeholder="🔎 Search products..." onkeyup="searchProducts()">
+</div>
+
+<div class="category-grid">
+
+<div class="category" onclick="showProducts('groceries')">
+<div class="category-icon">🛒</div>
+<h3>Groceries</h3><p>Rice, atta, dal, sugar and more</p>
+</div>
+
+<div class="category" onclick="showProducts('oil')">
+<div class="category-icon">🫗</div>
+<h3>Cooking Oil</h3><p>Popular cooking oils</p>
+</div>
+
+<div class="category" onclick="showProducts('snacks')">
+<div class="category-icon">🍪</div>
+<h3>Snacks & Biscuits</h3><p>Biscuits, chips and snacks</p>
+</div>
+
+<div class="category" onclick="showProducts('chocolate')">
+<div class="category-icon">🍫</div>
+<h3>Chocolates</h3><p>Chocolates and confectionery</p>
+</div>
+
+<div class="category" onclick="showProducts('drinks')">
+<div class="category-icon">🥤</div>
+<h3>Cold Drinks</h3><p>Drinks and beverages</p>
+</div>
+
+<div class="category" onclick="showProducts('stationery')">
+<div class="category-icon">✏️</div>
+<h3>Stationery</h3><p>School and office items</p>
+</div>
+
+<div class="category" onclick="showProducts('household')">
+<div class="category-icon">🏠</div>
+<h3>Household</h3><p>Home and cleaning products</p>
+</div>
+
+<div class="category" onclick="showProducts('daily')">
+<div class="category-icon">📦</div>
+<h3>Daily Use</h3><p>Everyday useful products</p>
+</div>
+
+</div>
+</section>
+
+<section id="productSection">
+<h2 class="title" id="productTitle">Products</h2>
+<p class="subtitle">Products commonly found in Indian general stores.</p>
+<div class="product-grid" id="productList"></div>
+</section>
+
+<section>
+<h2 class="title">Why Visit Us?</h2>
+<div class="highlights">
+<div class="highlight">🛍️ Wide Variety</div>
+<div class="highlight">✅ Daily Essentials</div>
+<div class="highlight">🏪 Local Store</div>
+<div class="highlight">⭐ Friendly Service</div>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<h2 class="title">About Malik General Store</h2>
+<p>Malik General Store is a local general store serving the everyday shopping needs of people in Rajouri.</p>
+<p>We offer groceries, cooking oils, snacks, biscuits, chocolates, cold drinks, stationery, household products and other daily-use items.</p>
+<p><strong>Owner: Nazir Malik</strong></p>
+</div>
+</section>
+
+<section id="visit">
+<div class="location">
+<div style="font-size:55px">📍</div>
+<h2 class="title">Visit Malik General Store</h2>
+<h3>Darali Bridge, Rajouri</h3>
+<p>98W9+3CW, Rajouri, Jammu & Kashmir 185133</p>
+
+<a class="maps-button"
+href="https://www.google.com/maps/search/?api=1&query=98W9%2B3CW%2C%20Rajouri%2C%20Jammu%20and%20Kashmir%20185133"
+target="_blank">
+📍 Open in Google Maps
+</a>
+</div>
+</section>
+
+<footer>
+<p><strong>🛒 Malik General Store</strong></p>
+<p>📍 Darali Bridge, Rajouri</p>
+<p>Owner: Nazir Malik</p>
+<p>© 2026 Malik General Store</p>
+</footer>
+
+<script>
+
+const products={
+
+groceries:[
+["https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80","Basmati Rice","Fortune"],
+["https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80","Chakki Fresh Atta","Fortune"],
+["https://images.unsplash.com/photo-1599909533731-28f9f7f4b9a5?auto=format&fit=crop&w=700&q=80","Dal","Daily Grocery"],
+["https://images.unsplash.com/photo-1585995437825-3f4e4c4f5c98?auto=format&fit=crop&w=700&q=80","Sugar","Daily Grocery"]
+],
+
+oil:[
+["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80","Sunflower Oil","Fortune Sunlite"],
+["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80","Mustard Oil","Fortune Kachi Ghani"],
+["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80","Rice Bran Oil","Fortune"]
+],
+
+snacks:[
+["https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80","Parle-G","Parle"],
+["https://images.unsplash.com/photo-1621939514649-280e2aa62c65?auto=format&fit=crop&w=700&q=80","Hide & Seek","Parle"],
+["https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=80","Potato Chips","Snacks"],
+["https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=700&q=80","Namkeen","Snacks"]
+],
+
+chocolate:[
+["https://images.unsplash.com/photo-1575377222312-dd1a37f02a92?auto=format&fit=crop&w=700&q=80","Milk Chocolate","Chocolate"],
+["https://images.unsplash.com/photo-1548907040-4d42fcf0d1c1?auto=format&fit=crop&w=700&q=80","Chocolate Bar","Confectionery"],
+["https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=700&q=80","Chocolate Treats","Confectionery"]
+],
+
+drinks:[
+["https://images.unsplash.com/photo-1629203849820-fdd70d49c38e?auto=format&fit=crop&w=700&q=80","Coca-Cola","Coca-Cola"],
+["https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=700&q=80","Orange Drink","Soft Drink"],
+["https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=700&q=80","Mineral Water","Water"],
+["https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=700&q=80","Juice","Beverage"]
+],
+
+stationery:[
+["https://images.unsplash.com/photo-1511108690759-009324a90311?auto=format&fit=crop&w=700&q=80","Pens","Stationery"],
+["https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=700&q=80","Pencils","Stationery"],
+["https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=700&q=80","Notebooks","Stationery"],
+["https://images.unsplash.com/photo-1455885666463-7a8b8f0d7c95?auto=format&fit=crop&w=700&q=80","Colours","Stationery"]
+],
+
+household:[
+["https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=700&q=80","Cleaning Products","Household"],
+["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80","Broom","Household"]
+],
+
+daily:[
+["https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80","Personal Care","Daily Use"],
+["https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=700&q=80","Toothbrush","Daily Use"]
+]
+
+};
+
+const categoryNames={
+groceries:"🛒 Groceries",
+oil:"🫗 Cooking Oil",
+snacks:"🍪 Snacks & Biscuits",
+chocolate:"🍫 Chocolates",
+drinks:"🥤 Cold Drinks",
+stationery:"✏️ Stationery",
+household:"🏠 Household Items",
+daily:"📦 Daily Use Items"
+};
+
+function displayProducts(items,title){
+
+document.getElementById("productTitle").innerText=title;
+
+const list=document.getElementById("productList");
+
+list.innerHTML="";
+
+items.forEach(item=>{
+
+list.innerHTML+=`
+<div class="product">
+<img class="product-image" src="${item[0]}" alt="${item[1]}">
+<div class="product-info">
+<h3>${item[1]}</h3>
+<div class="brand">${item[2]}</div>
+<p class="available">✓ Product</p>
+</div>
+</div>
+`;
+
+});
+
+document.getElementById("productSection").style.display="block";
+
+document.getElementById("productSection").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function showProducts(category){
+displayProducts(products[category],categoryNames[category]);
+}
+
+function searchProducts(){
+
+const search=document.getElementById("searchInput").value.toLowerCase().trim();
+
+if(search===""){
+document.getElementById("productSection").style.display="none";
+return;
+}
+
+let results=[];
+
+for(const category in products){
+
+products[category].forEach(item=>{
+
+if(item[1].toLowerCase().includes(search) ||
+item[2].toLowerCase().includes(search)){
+
+results.push(item);
+
+}
+
+});
+
+}
+
+if(results.length===0){
+
+document.getElementById("productTitle").innerText="🔎 No Results";
+
+document.getElementById("productList").innerHTML=
+"<p style='text-align:center'>No matching product found.</p>";
+
+}else{
+
+displayProducts(results,"🔎 Search Results");
+
+}
+
+document.getElementById("productSection").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
